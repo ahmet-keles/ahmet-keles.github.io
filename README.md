@@ -18,8 +18,10 @@ assets/og.png                     link-preview image (1200x630) referenced by ev
 assets/Ahmet-Keles-Resume.pdf     resume PDF linked from the homepage
 kmap-looper/                      K-Map Looper tool (single file, no dependencies) and its preview image
 logic/                            Logic Diagram Tool (single file, no dependencies) and its preview image
-assets/styles.css                 design system: tokens, themes, layout
-assets/site.js                    theme toggle and nav highlighting (ES module)
+assets/home.css                   homepage styles (colour is used only for system state: done, waiting, failed)
+assets/home.js                    the four project models on the homepage (ES module, no dependencies)
+assets/styles.css                 styles for the 404 page
+assets/site.js                    theme toggle for the 404 page (ES module)
 assets/favicon.svg                favicon
 ```
 

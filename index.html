@@ -15,12 +15,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/home.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,357 +50,143 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a href="#top"><strong>Ahmet Keles</strong></a>
+  <nav aria-label="Primary"><a href="https://github.com/ahmet-keles" rel="me">GitHub</a><a href="assets/Ahmet-Keles-Resume.pdf">Resume</a><button id="theme" type="button" aria-label="Switch between light and dark">Light / dark</button></nav>
+</header>
 
-  <header class="site-header">
-    <nav class="nav" aria-label="Primary">
-      <a class="nav-name" href="#top">ahmet-keles<span class="nav-cursor" aria-hidden="true">_</span></a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
-          <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-          </svg>
-          <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-          </svg>
-        </button>
+<main id="main">
+  <section class="wrap hero" id="top">
+    <p>Ahmet Keles. Computer Science at UT Dallas, looking for a Summer 2027 backend internship.</p>
+    <h1>I build backend systems that stay correct when things fail.</h1>
+    <p class="lede">Each project below is running as a small model. Watch what it does, then press a button to break it.</p>
+  </section>
+
+  <article class="wrap proj" id="commerce">
+    <div>
+      <h2>Event-Driven Commerce</h2>
+      <p>Three services for orders, inventory and payments. They never call each other directly and never share a database. They only pass messages through Kafka.</p>
+      <p>In the model, an order travels through all three. Decline the payment and watch the system undo the stock it had already reserved.</p>
+      <p class="stack">Java, Spring Boot, Kafka, PostgreSQL. 345 automated tests.</p>
+      <p><a href="https://github.com/ahmet-keles/event-driven-commerce">Code on GitHub</a></p>
+    </div>
+    <figure class="model" id="sim">
+      <div class="chips">
+        <span class="chip">Order <b id="st-order">PENDING</b></span>
+        <span class="chip">Payment <b id="st-pay">NOT_STARTED</b></span>
+        <span class="chip">Stock <b id="st-stock">10</b></span>
       </div>
-    </nav>
-  </header>
-
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <p class="hero-kicker">Computer Science @ UT Dallas</p>
-      <h1>Ahmet Keles</h1>
-      <p class="hero-roles">Backend Systems · Distributed Systems · Applied AI</p>
-      <p class="hero-statement">
-        I build backend systems that stay correct when things go wrong — duplicate
-        messages, partial failures, and two replicas racing for the same row.
-      </p>
-      <p class="hero-now">Now: milestone 2 of NovaSearch and the job scheduler, and looking for a Summer 2027 internship.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">View Projects</a>
-        <a class="btn btn-secondary" href="assets/Ahmet-Keles-Resume.pdf">Resume</a>
-        <a class="btn btn-secondary" href="https://github.com/ahmet-keles" rel="me">GitHub</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/ahmet-keles-91b33b228/" rel="me">LinkedIn</a>
+      <div class="scroll" tabindex="0" role="group" aria-label="Commerce model, scroll sideways on small screens">
+      <svg viewBox="10 14 680 350" role="img" aria-label="Three services, order, inventory and payment, exchanging messages through three Kafka topics">
+        <path class="wire" d="M120 114V250M340 114V300M560 114V350"/>
+        <path class="lane" d="M20 250H680M20 300H680M20 350H680"/>
+        <text class="lbl" x="22" y="238">order.events</text><text class="lbl" x="22" y="288">inventory.events</text><text class="lbl" x="22" y="338">payment.events</text>
+        <text class="s" x="680" y="196" text-anchor="end">Kafka topics</text>
+        <g class="node" id="n-order"><rect class="box" x="30" y="24" width="180" height="90" rx="14"/><text class="t" x="120" y="60" text-anchor="middle">order-service</text><text class="s" x="120" y="84" text-anchor="middle">REST API, own database</text></g>
+        <g class="node" id="n-inventory"><rect class="box" x="250" y="24" width="180" height="90" rx="14"/><text class="t" x="340" y="60" text-anchor="middle">inventory-service</text><text class="s" id="inv-sub" x="340" y="84" text-anchor="middle">reserves stock, own database</text></g>
+        <g class="node" id="n-payment"><rect class="box" x="470" y="24" width="180" height="90" rx="14"/><text class="t" x="560" y="60" text-anchor="middle">payment-service</text><text class="s" x="560" y="84" text-anchor="middle">charges orders, own database</text></g>
+        <g id="packets"></g>
+      </svg></div>
+      <p class="cap" id="say" aria-live="polite">Press a button to send an order through the system.</p>
+      <div class="btns">
+        <button type="button" data-run="ok">Place an order</button>
+        <button type="button" data-run="decline">Decline the payment</button>
+        <button type="button" data-run="stop">Stop inventory-service</button>
+        <button type="button" data-run="dup">Deliver a message twice</button>
       </div>
-    </section>
+    </figure>
+  </article>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about" aria-labelledby="about-heading">
-      <p class="section-eyebrow">01 · About</p>
-      <h2 id="about-heading">About</h2>
-      <div class="about-copy">
-        <p>
-          I'm a Computer Science student at The University of Texas at Dallas,
-          graduating Fall 2027 and looking for a Summer 2027 software engineering
-          internship. What interests me is the part of backend work that only
-          shows up under load or failure: getting exactly-once effects on top of
-          at-least-once delivery, holding a transaction's guarantees across a
-          service boundary, and keeping concurrent writers from quietly losing
-          each other's updates.
-        </p>
-        <p>
-          Most of what I know came from building the systems below and then
-          breaking them on purpose — stopping a storage node mid-request, pointing
-          two publisher replicas at one table, racing two workers for the same
-          job.
-        </p>
-        <p>
-          Applied AI arrives the same way round: NovaSearch is a retrieval
-          problem first — keyword and vector search over one database, fused and
-          cached — and an AI problem second.
-        </p>
+  <article class="wrap proj" id="scheduler">
+    <div>
+      <h2>Distributed Job Scheduler</h2>
+      <p>Workers compete for jobs stored in one PostgreSQL table. A row lock makes sure no job is taken twice, with no message broker and no coordinator.</p>
+      <p>Each worker holds a lease on its job, a claim with a deadline, and keeps renewing it with a heartbeat. Crash a worker and its lease runs out, so the job goes back in the queue for someone else.</p>
+      <p class="stack">Java, Spring Boot, PostgreSQL. 43 automated tests.</p>
+      <p><a href="https://github.com/ahmet-keles/distributed-job-scheduler">Code on GitHub</a></p>
+    </div>
+    <figure class="model">
+      <div class="scroll" tabindex="0" role="group" aria-label="Scheduler model, scroll sideways on small screens">
+      <svg id="sch" viewBox="0 0 720 330" role="img" aria-label="A queue of jobs, two workers that claim them, and a column of finished jobs">
+        <text class="s" x="20" y="26">Queue</text><text class="s" x="230" y="26">Workers</text><text class="s" x="560" y="26">Done</text>
+        <g class="wk" id="wk-A"><rect class="box" x="230" y="40" width="270" height="124" rx="14"/><text class="t" x="248" y="68">Worker A</text><text class="st" x="482" y="68" text-anchor="end">idle</text><text class="lbl" x="304" y="104">lease</text><rect class="track" x="304" y="112" width="170" height="8" rx="4"/><rect class="lease" x="304" y="112" width="0" height="8" rx="4"/><circle class="beat" cx="482" cy="100" r="5"/></g>
+        <g class="wk" id="wk-B"><rect class="box" x="230" y="186" width="270" height="124" rx="14"/><text class="t" x="248" y="214">Worker B</text><text class="st" x="482" y="214" text-anchor="end">idle</text><text class="lbl" x="304" y="250">lease</text><rect class="track" x="304" y="258" width="170" height="8" rx="4"/><rect class="lease" x="304" y="258" width="0" height="8" rx="4"/><circle class="beat" cx="482" cy="246" r="5"/></g>
+        <g id="sch-tiles"></g>
+      </svg></div>
+      <p class="cap" id="sch-say" aria-live="polite">Two workers pull jobs from the same queue. Each job is taken by exactly one of them.</p>
+      <div class="btns"><button type="button" id="crash">Crash worker A</button><button type="button" id="sch-run" hidden>Run the model</button></div>
+    </figure>
+  </article>
+
+  <article class="wrap proj" id="storage">
+    <div>
+      <h2>Distributed Object Storage</h2>
+      <p>Files are cut into chunks, and every chunk is stored on two of three storage nodes, so any one node can fail without losing a file.</p>
+      <p>Stop a node in the model. The file still reads back whole, and a repair worker rebuilds the copies that were lost.</p>
+      <p class="stack">Java, Spring Boot, PostgreSQL.</p>
+      <p><a href="https://github.com/ahmet-keles/distributed-object-storage">Code on GitHub</a></p>
+    </div>
+    <figure class="model">
+      <div class="scroll" tabindex="0" role="group" aria-label="Storage model, scroll sideways on small screens">
+      <svg id="st" viewBox="0 0 720 310" role="img" aria-label="A file of four chunks, three storage nodes holding two copies of each chunk, and the file read back">
+        <text class="s" x="20" y="26">File, in 4 chunks</text><text class="s" x="20" y="192">Read back</text>
+        <g class="slots"><rect x="20" y="208" width="38" height="38" rx="9"/><rect x="66" y="208" width="38" height="38" rx="9"/><rect x="112" y="208" width="38" height="38" rx="9"/><rect x="158" y="208" width="38" height="38" rx="9"/></g>
+        <g class="wk" id="sn-1"><rect class="box" x="300" y="30" width="400" height="84" rx="14"/><text class="t" x="316" y="56">node-1</text><text class="st" x="684" y="56" text-anchor="end">healthy</text></g>
+        <g class="wk" id="sn-2"><rect class="box" x="300" y="122" width="400" height="84" rx="14"/><text class="t" x="316" y="148">node-2</text><text class="st" x="684" y="148" text-anchor="end">healthy</text></g>
+        <g class="wk" id="sn-3"><rect class="box" x="300" y="214" width="400" height="84" rx="14"/><text class="t" x="316" y="240">node-3</text><text class="st" x="684" y="240" text-anchor="end">healthy</text></g>
+        <g id="st-tiles"></g>
+      </svg></div>
+      <p class="cap" id="st-say" aria-live="polite">Upload a file to see where its chunks go.</p>
+      <div class="btns"><button type="button" id="st-up">Upload a file</button><button type="button" id="st-read">Read it back</button><button type="button" id="st-stop">Stop node-2</button></div>
+    </figure>
+  </article>
+
+  <article class="wrap proj" id="search">
+    <div>
+      <h2>NovaSearch</h2>
+      <p>Keyword search finds exact words. Meaning-based search finds related wording. NovaSearch runs both over one PostgreSQL database and merges the two rankings into one.</p>
+      <p>The model merges two result lists using the same formula the project uses. The documents are made-up examples.</p>
+      <p class="stack">Python, FastAPI, pgvector, Redis. 47 automated tests.</p>
+      <p><a href="https://github.com/ahmet-keles/novasearch">Code on GitHub</a></p>
+    </div>
+    <figure class="model" id="rrf">
+      <p class="query">Search for <b id="rrf-q">refund not received</b></p>
+      <div class="rrf">
+        <div><h3>Keyword match</h3><ol id="kw"></ol></div>
+        <div><h3>Meaning match</h3><ol id="sem"></ol></div>
+        <div><h3>Combined ranking</h3><ol id="fused"></ol></div>
       </div>
-    </section>
+      <p class="cap" id="rrf-say" aria-live="polite">Two different searches run over the same documents.</p>
+      <div class="btns"><button type="button" id="rrf-again">Try another search</button></div>
+    </figure>
+  </article>
 
-    <!-- ============ PROJECTS ============ -->
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <p class="section-eyebrow">02 · Work</p>
-      <h2 id="projects-heading">Featured Projects</h2>
+  <section class="wrap more" id="tools">
+    <h2>Smaller tools</h2>
+    <ul>
+      <li><a href="kmap-looper/">K-Map Looper</a><span>Draws the group loops on a Karnaugh map and exports a picture. Built for my digital logic class.</span></li>
+      <li><a href="logic/">Logic Diagram Tool</a><span>Turns a Boolean equation into a gate diagram and a truth table.</span></li>
+    </ul>
+  </section>
 
-      <!-- Flagship -->
-      <article class="project project-featured">
-        <div class="project-head">
-          <h3>Event-Driven Commerce Platform</h3>
-          <span class="status status-done">v1.0.0 · Complete</span>
-        </div>
-        <p class="project-stack">Java · Spring Boot · Kafka · PostgreSQL · Docker · Testcontainers</p>
-        <p class="project-desc">
-          Orders, inventory and payments as three services with separate databases,
-          coordinated over Kafka. Built around the failure cases rather than the
-          happy path: duplicate delivery, a saga that fails halfway, and two
-          writers reaching the same order at once.
-        </p>
-        <ul class="project-highlights">
-          <li>Transactional outbox</li>
-          <li>Idempotent consumers</li>
-          <li>Saga compensation</li>
-          <li>Optimistic locking</li>
-          <li>Retries &amp; dead-letter topics</li>
-          <li>345 automated tests</li>
-        </ul>
-        <div class="project-links">
-          <a class="link-arrow" href="https://github.com/ahmet-keles/event-driven-commerce">GitHub</a>
-          <a class="link-arrow" href="https://github.com/ahmet-keles/event-driven-commerce/releases/tag/v1.0.0">v1.0.0 release</a>
-        </div>
-      </article>
+  <section class="wrap more" id="background">
+    <h2>Background</h2>
+    <ul>
+      <li><b>B.S. Computer Science, The University of Texas at Dallas</b><span>Expected December 2027. Data Structures and Algorithms, Computer Architecture, UNIX, Java.</span></li>
+      <li><b>Superintendent Intern, Keles Group Inc.</b><span>June to August 2026. Construction projects totaling over $10.2M in Wylie and Grand Prairie, Texas.</span></li>
+      <li><b>Customer Experience Intern, DTF Order</b><span>June to August 2024. Order support for a printing business in Richardson, Texas.</span></li>
+      <li><b>Member, Association for Computing Machinery at UT Dallas</b><span>September 2023 to present.</span></li>
+    </ul>
+  </section>
 
-      <p class="project-group">Systems · in development</p>
-      <div class="project-grid">
-        <article class="project">
-          <div class="project-head">
-            <h3>NovaSearch</h3>
-            <span class="status status-wip">Milestone 1</span>
-          </div>
-          <p class="project-stack">Python · FastAPI · PostgreSQL/pgvector · Redis · Docker</p>
-          <p class="project-desc">
-            Hybrid search: keyword and semantic retrieval over a single PostgreSQL
-            database, fused with Reciprocal Rank Fusion.
-          </p>
-          <ul class="project-now">
-            <li>Ingestion with deterministic chunking</li>
-            <li>Keyword (GIN), semantic (HNSW), and hybrid (RRF) modes</li>
-            <li>Redis cache invalidated atomically with the write</li>
-            <li>47 tests against real Postgres and Redis, in CI</li>
-          </ul>
-          <p class="project-next"><strong>Next</strong> model-backed embeddings, then a RAG layer</p>
-          <div class="project-links">
-            <a class="link-arrow" href="https://github.com/ahmet-keles/novasearch">GitHub</a>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="project-head">
-            <h3>Distributed Job Scheduler</h3>
-            <span class="status status-wip">Milestone 1</span>
-          </div>
-          <p class="project-stack">Java · Spring Boot · PostgreSQL · Docker</p>
-          <p class="project-desc">
-            A background-job platform where competing workers coordinate through
-            PostgreSQL row locks alone — no broker, no coordination service.
-          </p>
-          <ul class="project-now">
-            <li>REST API, immediate and delayed jobs, cancellation</li>
-            <li>Claims via SKIP LOCKED, leases, heartbeats, crash reaper</li>
-            <li>Bounded retries and fenced attempt history</li>
-            <li>43 tests including two-worker claim races, in CI</li>
-          </ul>
-          <p class="project-next"><strong>Next</strong> cron schedules, dependencies, priorities</p>
-          <div class="project-links">
-            <a class="link-arrow" href="https://github.com/ahmet-keles/distributed-job-scheduler">GitHub</a>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="project-head">
-            <h3>Distributed Object Storage</h3>
-            <span class="status status-wip">Milestone 1</span>
-          </div>
-          <p class="project-stack">Java · Spring Boot · PostgreSQL · Docker</p>
-          <p class="project-desc">
-            Objects split into chunks and replicated to two of three storage nodes,
-            SHA-256-verified end to end, and still readable through a node failure.
-          </p>
-          <ul class="project-now">
-            <li>Coordinator plus dumb storage nodes, 1 MiB chunks</li>
-            <li>Deterministic placement, replication factor 2</li>
-            <li>Corrupt or dead replica falls through to the next</li>
-            <li>End-to-end suite stops a real node mid-test, in CI</li>
-          </ul>
-          <p class="project-next"><strong>Next</strong> repair and re-replication, consistent hashing</p>
-          <div class="project-links">
-            <a class="link-arrow" href="https://github.com/ahmet-keles/distributed-object-storage">GitHub</a>
-          </div>
-        </article>
-      </div>
-
-      <p class="project-group">Tools · things you can use right now</p>
-      <article class="project project-tool">
-        <a class="project-media" href="kmap-looper/" aria-label="Open K-Map Looper">
-          <img src="kmap-looper/preview.png" alt="A 4-variable Karnaugh map with three colored group loops drawn by K-Map Looper, one of them wrapping around all four corners" width="720" height="640" loading="lazy">
-        </a>
-        <div class="project-body">
-          <div class="project-head">
-            <h3>K-Map Looper</h3>
-            <span class="status status-done">Live</span>
-          </div>
-          <p class="project-stack">HTML · Canvas · Vanilla JavaScript · one file, no dependencies</p>
-          <p class="project-desc">
-            For digital-logic coursework. Fill a 2, 3, or 4-variable Karnaugh map,
-            click the cells in each group, and it draws the loops cleanly —
-            wrap-around included — then exports a PNG for a typed submission. It
-            draws rather than solves, because spotting the groupings is the
-            exercise.
-          </p>
-          <div class="project-links">
-            <a class="link-arrow" href="kmap-looper/">Open tool</a>
-            <a class="link-arrow" href="https://github.com/ahmet-keles/ahmet-keles.github.io/tree/main/kmap-looper">Source</a>
-          </div>
-        </div>
-      </article>
-      <article class="project project-tool">
-        <a class="project-media" href="logic/" aria-label="Open Logic Diagram Tool">
-          <img src="logic/preview.png" alt="The Logic Diagram Tool showing Y2 = ((A'+C')(B'+D'))' drawn with four inverters, two OR gates and a NAND gate in ANSI symbols, with its 16-row truth table below" width="600" height="731" loading="lazy">
-        </a>
-        <div class="project-body">
-          <div class="project-head">
-            <h3>Logic Diagram Tool</h3>
-            <span class="status status-done">Live</span>
-          </div>
-          <p class="project-stack">HTML · SVG · Vanilla JavaScript · one file, no dependencies</p>
-          <p class="project-desc">
-            Type a Boolean equation with up to four inputs and it draws the
-            gate diagram in standard ANSI symbols, generates the full truth
-            table, and exports both as PNG or SVG for a lab report. Parses the
-            usual notations, folds NOT-over-AND/OR/XOR into single NAND/NOR/XNOR
-            gates, and routes the wires with proper junction dots.
-          </p>
-          <div class="project-links">
-            <a class="link-arrow" href="logic/">Open tool</a>
-            <a class="link-arrow" href="https://github.com/ahmet-keles/ahmet-keles.github.io/blob/main/logic/README.md">README</a>
-            <a class="link-arrow" href="https://github.com/ahmet-keles/ahmet-keles.github.io/tree/main/logic">Source</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============ EDUCATION ============ -->
-    <section class="section" id="education" aria-labelledby="education-heading">
-      <p class="section-eyebrow">03 · Education</p>
-      <h2 id="education-heading">Education</h2>
-      <div class="entry">
-        <div class="entry-meta">Expected Dec 2027</div>
-        <div class="entry-body">
-          <h3>B.S. Computer Science · The University of Texas at Dallas</h3>
-          <p>Coursework so far: Data Structures &amp; Algorithms, Computer Architecture, UNIX, Java OOP &amp; Data Structures. The digital-logic work is where <a href="kmap-looper/">K-Map Looper</a> and the <a href="logic/">Logic Diagram Tool</a> came from.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section" id="experience" aria-labelledby="experience-heading">
-      <p class="section-eyebrow">04 · Experience &amp; Involvement</p>
-      <h2 id="experience-heading">Experience &amp; Involvement</h2>
-      <div class="entry">
-        <div class="entry-meta">Jun – Aug 2026</div>
-        <div class="entry-body">
-          <h3>Superintendent Intern · Keles Group Inc.</h3>
-          <p>Worked alongside superintendent teams on construction projects totaling over $10.2M in Wylie and Grand Prairie, TX: field operations, day-to-day progress, and coordination across several active sites at once.</p>
-        </div>
-      </div>
-      <div class="entry">
-        <div class="entry-meta">Jun – Aug 2024</div>
-        <div class="entry-body">
-          <h3>Customer Experience Intern · DTF Order</h3>
-          <p>Front-line order support for a Richardson, TX printing business: customer communication and day-to-day service in a fast-moving environment.</p>
-        </div>
-      </div>
-      <div class="entry">
-        <div class="entry-meta">Sep 2023 – present</div>
-        <div class="entry-body">
-          <h3>Member · Association for Computing Machinery, UT Dallas</h3>
-          <p>Meetings, technical workshops, and collaborative programming beyond coursework.</p>
-        </div>
-      </div>
-      <div class="entry">
-        <div class="entry-meta">2021 – 2024</div>
-        <div class="entry-body">
-          <h3>Volunteer · Raindrop Foundation and Sachse Public Library</h3>
-          <p>Three years of community initiatives with the Raindrop Foundation, and library operations, patron help, and public events at Sachse Public Library in 2022.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SKILLS ============ -->
-    <section class="section" id="skills" aria-labelledby="skills-heading">
-      <p class="section-eyebrow">05 · Skills</p>
-      <h2 id="skills-heading">Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <ul class="chips">
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Java</span><small>commerce · scheduler · storage</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/novasearch"><span>Python</span><small>novasearch</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>SQL</span><small>every project</small></a></li>
-            <li><a href="logic/"><span>JavaScript</span><small>logic diagram tool · k-map looper · this site</small></a></li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Backend</h3>
-          <ul class="chips">
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Spring Boot</span><small>commerce · scheduler · storage</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/novasearch"><span>FastAPI</span><small>novasearch</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/distributed-job-scheduler"><span>REST APIs</span><small>commerce · scheduler · storage</small></a></li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Data &amp; Messaging</h3>
-          <ul class="chips">
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>PostgreSQL</span><small>every project</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Kafka</span><small>commerce</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/novasearch"><span>Redis</span><small>novasearch</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/novasearch"><span>pgvector</span><small>novasearch</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Flyway</span><small>commerce · scheduler · storage</small></a></li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Infrastructure</h3>
-          <ul class="chips">
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Docker</span><small>every project</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Testcontainers</span><small>commerce · scheduler · storage</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>GitHub Actions</span><small>every project</small></a></li>
-            <li><a href="https://github.com/ahmet-keles/ahmet-keles.github.io"><span>Git</span><small>everything here</small></a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="skills-note">
-        Every chip above links to code where I used it. <strong>Also familiar with,</strong>
-        from coursework or smaller work rather than a public project: C++, C#, Linux/UNIX,
-        gRPC, RabbitMQ, AWS, and Azure.
-      </p>
-    </section>
-
-    <!-- ============ CERTIFICATIONS ============ -->
-    <section class="section" id="certifications" aria-labelledby="certifications-heading">
-      <p class="section-eyebrow">06 · Certifications</p>
-      <h2 id="certifications-heading">Certifications</h2>
-      <div class="entry">
-        <div class="entry-meta">August 2026</div>
-        <div class="entry-body">
-          <h3>Claude 101 · Anthropic</h3>
-          <p><a class="link-arrow" href="https://verify.skilljar.com/c/u3faoxe7nqz8">Verify credential</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
-      <p class="section-eyebrow">07 · Contact</p>
-      <h2 id="contact-heading">Get in touch</h2>
-      <p class="contact-lede">
-        Open to Summer 2027 software engineering internships — backend, distributed
-        systems, and applied AI.
-      </p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:akeles655@gmail.com">akeles655@gmail.com</a>
-        <a class="btn btn-secondary" href="https://github.com/ahmet-keles" rel="me">GitHub</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/ahmet-keles-91b33b228/" rel="me">LinkedIn</a>
-        <a class="btn btn-secondary" href="assets/Ahmet-Keles-Resume.pdf">Resume</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>© 2026 Ahmet Keles · Hand-written HTML and CSS, no framework, no build step · <a href="https://github.com/ahmet-keles/ahmet-keles.github.io">Source</a></p>
-  </footer>
-
-  <script type="module" src="assets/site.js"></script>
+  <section class="wrap more" id="contact">
+    <h2>Get in touch</h2>
+    <p>I am looking for a Summer 2027 backend internship. Email me at <a href="mailto:akeles655@gmail.com">akeles655@gmail.com</a>.</p>
+    <p class="links"><a href="https://github.com/ahmet-keles" rel="me">GitHub</a><a href="https://www.linkedin.com/in/ahmet-keles-91b33b228/" rel="me">LinkedIn</a><a href="assets/Ahmet-Keles-Resume.pdf">Resume</a></p>
+  </section>
+</main>
+<footer class="wrap">The models are browser simulations of how each system behaves. The real code is linked beside each one. <a href="https://github.com/ahmet-keles/ahmet-keles.github.io">Source for this site</a></footer>
+<script type="module" src="assets/home.js"></script>
 </body>
 </html>
