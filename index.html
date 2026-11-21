@@ -15,7 +15,6 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="alternate" type="application/rss+xml" title="Ahmet Keles — Writing" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -63,8 +62,6 @@
       <a class="nav-name" href="#top">ahmet-keles<span class="nav-cursor" aria-hidden="true">_</span></a>
       <div class="nav-links">
         <a href="#projects">Projects</a>
-        <a href="#writing">Writing</a>
-        <a href="now/">Now</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -91,7 +88,7 @@
         I build backend systems that stay correct when things go wrong — duplicate
         messages, partial failures, and two replicas racing for the same row.
       </p>
-      <p class="hero-now">Now: milestone 2 of NovaSearch and the job scheduler, and looking for a Summer 2027 internship. <a href="now/">More on /now</a></p>
+      <p class="hero-now">Now: milestone 2 of NovaSearch and the job scheduler, and looking for a Summer 2027 internship.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">View Projects</a>
         <a class="btn btn-secondary" href="assets/Ahmet-Keles-Resume.pdf">Resume</a>
@@ -118,7 +115,7 @@
           Most of what I know came from building the systems below and then
           breaking them on purpose — stopping a storage node mid-request, pointing
           two publisher replicas at one table, racing two workers for the same
-          job. The posts under Writing are what those experiments taught me.
+          job.
         </p>
         <p>
           Applied AI arrives the same way round: NovaSearch is a retrieval
@@ -155,7 +152,6 @@
           <li>345 automated tests</li>
         </ul>
         <div class="project-links">
-          <a class="link-arrow" href="projects/event-driven-commerce/">Case study</a>
           <a class="link-arrow" href="https://github.com/ahmet-keles/event-driven-commerce">GitHub</a>
           <a class="link-arrow" href="https://github.com/ahmet-keles/event-driven-commerce/releases/tag/v1.0.0">v1.0.0 release</a>
         </div>
@@ -250,7 +246,6 @@
           </p>
           <div class="project-links">
             <a class="link-arrow" href="kmap-looper/">Open tool</a>
-            <a class="link-arrow" href="writing/karnaugh-map-loops-canvas/">How it draws wrap-around loops</a>
             <a class="link-arrow" href="https://github.com/ahmet-keles/ahmet-keles.github.io/tree/main/kmap-looper">Source</a>
           </div>
         </div>
@@ -281,49 +276,9 @@
       </article>
     </section>
 
-    <!-- ============ WRITING ============ -->
-    <section class="section" id="writing" aria-labelledby="writing-heading">
-      <p class="section-eyebrow">03 · Writing</p>
-      <h2 id="writing-heading">Writing</h2>
-      <ul class="post-list">
-        <li>
-          <span class="post-date"><time datetime="2026-09-21">Sep 21, 2026</time></span>
-          <div>
-            <a class="post-title" href="logic/">Logic Diagram Tool: from a Boolean equation to the gate diagram and truth table</a>
-            <p class="post-summary">Type an equation with up to four inputs and get the ANSI gate diagram with routed wires and junction dots, the full truth table, and SVG or PNG export. One file, no dependencies.</p>
-          </div>
-        </li>
-        <li>
-          <span class="post-date"><time datetime="2026-09-18">Sep 18, 2026</time></span>
-          <div>
-            <a class="post-title" href="writing/transactional-outbox-spring-boot/">A transactional outbox that survives two replicas</a>
-            <p class="post-summary">SKIP LOCKED claims, a bounded lock hold, and a cross-replica ordering guard: what it took to make an outbox publisher safe to run twice.</p>
-          </div>
-        </li>
-        <li>
-          <span class="post-date"><time datetime="2026-09-18">Sep 18, 2026</time></span>
-          <div>
-            <a class="post-title" href="writing/idempotent-kafka-consumers/">Idempotent Kafka consumers: the claim goes inside the transaction</a>
-            <p class="post-summary">Where you write the processed-events ledger decides whether a retry can lose the event forever.</p>
-          </div>
-        </li>
-        <li>
-          <span class="post-date"><time datetime="2026-09-18">Sep 18, 2026</time></span>
-          <div>
-            <a class="post-title" href="writing/karnaugh-map-loops-canvas/">Drawing wrap-around Karnaugh map loops on a canvas</a>
-            <p class="post-summary">Gray code makes the map a torus. Open edges make the wrap-around loops draw themselves.</p>
-          </div>
-        </li>
-      </ul>
-      <div class="project-links stack-sm">
-        <a class="link-arrow" href="writing/">All writing</a>
-        <a class="link-arrow" href="feed.xml">RSS</a>
-      </div>
-    </section>
-
     <!-- ============ EDUCATION ============ -->
     <section class="section" id="education" aria-labelledby="education-heading">
-      <p class="section-eyebrow">04 · Education</p>
+      <p class="section-eyebrow">03 · Education</p>
       <h2 id="education-heading">Education</h2>
       <div class="entry">
         <div class="entry-meta">Expected Dec 2027</div>
@@ -336,7 +291,7 @@
 
     <!-- ============ EXPERIENCE ============ -->
     <section class="section" id="experience" aria-labelledby="experience-heading">
-      <p class="section-eyebrow">05 · Experience &amp; Involvement</p>
+      <p class="section-eyebrow">04 · Experience &amp; Involvement</p>
       <h2 id="experience-heading">Experience &amp; Involvement</h2>
       <div class="entry">
         <div class="entry-meta">Jun – Aug 2026</div>
@@ -370,22 +325,22 @@
 
     <!-- ============ SKILLS ============ -->
     <section class="section" id="skills" aria-labelledby="skills-heading">
-      <p class="section-eyebrow">06 · Skills</p>
+      <p class="section-eyebrow">05 · Skills</p>
       <h2 id="skills-heading">Skills</h2>
       <div class="skills-grid">
         <div class="skill-group">
           <h3>Languages</h3>
           <ul class="chips">
-            <li><a href="projects/event-driven-commerce/"><span>Java</span><small>commerce · scheduler · storage</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Java</span><small>commerce · scheduler · storage</small></a></li>
             <li><a href="https://github.com/ahmet-keles/novasearch"><span>Python</span><small>novasearch</small></a></li>
-            <li><a href="projects/event-driven-commerce/"><span>SQL</span><small>every project</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>SQL</span><small>every project</small></a></li>
             <li><a href="logic/"><span>JavaScript</span><small>logic diagram tool · k-map looper · this site</small></a></li>
           </ul>
         </div>
         <div class="skill-group">
           <h3>Backend</h3>
           <ul class="chips">
-            <li><a href="projects/event-driven-commerce/"><span>Spring Boot</span><small>commerce · scheduler · storage</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Spring Boot</span><small>commerce · scheduler · storage</small></a></li>
             <li><a href="https://github.com/ahmet-keles/novasearch"><span>FastAPI</span><small>novasearch</small></a></li>
             <li><a href="https://github.com/ahmet-keles/distributed-job-scheduler"><span>REST APIs</span><small>commerce · scheduler · storage</small></a></li>
           </ul>
@@ -393,25 +348,25 @@
         <div class="skill-group">
           <h3>Data &amp; Messaging</h3>
           <ul class="chips">
-            <li><a href="projects/event-driven-commerce/"><span>PostgreSQL</span><small>every project</small></a></li>
-            <li><a href="projects/event-driven-commerce/"><span>Kafka</span><small>commerce</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>PostgreSQL</span><small>every project</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Kafka</span><small>commerce</small></a></li>
             <li><a href="https://github.com/ahmet-keles/novasearch"><span>Redis</span><small>novasearch</small></a></li>
             <li><a href="https://github.com/ahmet-keles/novasearch"><span>pgvector</span><small>novasearch</small></a></li>
-            <li><a href="projects/event-driven-commerce/"><span>Flyway</span><small>commerce · scheduler · storage</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Flyway</span><small>commerce · scheduler · storage</small></a></li>
           </ul>
         </div>
         <div class="skill-group">
           <h3>Infrastructure</h3>
           <ul class="chips">
-            <li><a href="projects/event-driven-commerce/"><span>Docker</span><small>every project</small></a></li>
-            <li><a href="projects/event-driven-commerce/"><span>Testcontainers</span><small>commerce · scheduler · storage</small></a></li>
-            <li><a href="projects/event-driven-commerce/"><span>GitHub Actions</span><small>every project</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Docker</span><small>every project</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>Testcontainers</span><small>commerce · scheduler · storage</small></a></li>
+            <li><a href="https://github.com/ahmet-keles/event-driven-commerce"><span>GitHub Actions</span><small>every project</small></a></li>
             <li><a href="https://github.com/ahmet-keles/ahmet-keles.github.io"><span>Git</span><small>everything here</small></a></li>
           </ul>
         </div>
       </div>
       <p class="skills-note">
-        Every chip above links to code where I used it. Versions and the rest of the toolchain are on <a href="uses/">/uses</a>. <strong>Also familiar with,</strong>
+        Every chip above links to code where I used it. <strong>Also familiar with,</strong>
         from coursework or smaller work rather than a public project: C++, C#, Linux/UNIX,
         gRPC, RabbitMQ, AWS, and Azure.
       </p>
@@ -419,7 +374,7 @@
 
     <!-- ============ CERTIFICATIONS ============ -->
     <section class="section" id="certifications" aria-labelledby="certifications-heading">
-      <p class="section-eyebrow">07 · Certifications</p>
+      <p class="section-eyebrow">06 · Certifications</p>
       <h2 id="certifications-heading">Certifications</h2>
       <div class="entry">
         <div class="entry-meta">August 2026</div>
@@ -432,7 +387,7 @@
 
     <!-- ============ CONTACT ============ -->
     <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
-      <p class="section-eyebrow">08 · Contact</p>
+      <p class="section-eyebrow">07 · Contact</p>
       <h2 id="contact-heading">Get in touch</h2>
       <p class="contact-lede">
         Open to Summer 2027 software engineering internships — backend, distributed

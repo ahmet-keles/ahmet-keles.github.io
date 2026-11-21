@@ -11,21 +11,14 @@ step, no dependencies, no analytics. Files are served exactly as they are
 committed.
 
 ```
-index.html                        homepage
-projects/<slug>/index.html        project case studies
-writing/index.html                writing index
-now/index.html                    /now page: what I am doing this semester (edit by hand)
-uses/index.html                   /uses page: the stack, with versions
+index.html                        the whole site: one landing page
 404.html                          not-found page (GitHub Pages serves it automatically)
 sitemap.xml, robots.txt           crawler hints; add new pages to the sitemap
 assets/og.png                     link-preview image (1200x630) referenced by every page
-writing/<slug>/index.html         one directory per post
-feed.xml                          RSS feed (hand-maintained; add an <item> per post)
 assets/Ahmet-Keles-Resume.pdf     resume PDF linked from the homepage
 kmap-looper/                      K-Map Looper tool (single file, no dependencies) and its preview image
-now/index.html                    /now page
 logic/                            Logic Diagram Tool (single file, no dependencies) and its preview image
-assets/styles.css                 design system: tokens, themes, layout, article pages
+assets/styles.css                 design system: tokens, themes, layout
 assets/site.js                    theme toggle and nav highlighting (ES module)
 assets/favicon.svg                favicon
 ```
@@ -50,14 +43,6 @@ normally and the theme follows the operating system (the toggle hides
 itself rather than sitting there dead), and without view transitions
 navigation simply happens with no animation. `prefers-reduced-motion` turns
 off smooth scrolling, transitions, and view transitions.
-
-## Adding a post
-
-1. Copy an existing `writing/<slug>/index.html` to a new slug and edit it.
-2. Add it to the list in `writing/index.html` and the Writing section of
-   `index.html`.
-3. Add an `<item>` to `feed.xml` and bump `lastBuildDate`.
-4. Add the URL to `sitemap.xml`.
 
 ## Updating the resume
 
